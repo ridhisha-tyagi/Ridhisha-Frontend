@@ -1,0 +1,385 @@
+export type PreviewVariant =
+  | 'prepstack'
+  | 'mylog'
+  | 'slm-assistant'
+  | 'crochet-site'
+  | 'wordway';
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  name: string;
+  category: string;
+  description: string;
+  /**
+   * Optional path or URL to a real project screenshot.
+   * When omitted, the portfolio renders a conceptual preview composition.
+   */
+  imageSrc?: string;
+  imageAlt?: string;
+  previewVariant: PreviewVariant;
+  year: string;
+  capabilities: string[];
+  techStack: string[];
+  stackDetails?: { label: string; items: string[] }[];
+  engineeringHighlights?: string[];
+  scopeNote: string;
+  /**
+   * Add verified live demo URL once hosted. Leave undefined while pending.
+   */
+  liveDemoUrl?: string;
+  /**
+   * Optional GitHub repository URL. Leave undefined if private or not yet published.
+   */
+  githubUrl?: string;
+}
+
+export interface CapabilityItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface ToolkitGroup {
+  category: string;
+  items: string[];
+}
+
+export interface PortfolioConfig {
+  identity: {
+    name: string;
+    role: string;
+    education: string;
+    location: string;
+    availability: string;
+  };
+  hero: {
+    heading: string;
+    supportingText: string;
+    primaryCta: string;
+    secondaryCta: string;
+    colophon: {
+      label: string;
+      value: string;
+    }[];
+  };
+  projects: ProjectItem[];
+  capabilities: {
+    heading: string;
+    intro: string;
+    items: CapabilityItem[];
+  };
+  toolkit: {
+    heading: string;
+    note: string;
+    groups: ToolkitGroup[];
+  };
+  about: {
+    heading: string;
+    paragraphs: string[];
+    portrait: {
+      src: string;
+      alt: string;
+      caption: string;
+    } | null;
+  };
+  contact: {
+    heading: string;
+    supportingText: string;
+    email: string;
+    githubUrl: string;
+    githubHandle: string;
+    linkedinUrl: string;
+    linkedinHandle: string;
+  };
+  footer: {
+    copyrightYear: string;
+  };
+}
+
+export const PORTFOLIO_DATA: PortfolioConfig = {
+  identity: {
+    name: 'Ridhisha Tyagi',
+    role: 'AI-Assisted Product & Frontend Developer',
+    education: 'B.Tech ECE, Graphic Era University (2024)',
+    location: 'Available remotely',
+    availability: 'Available for freelance & contract work',
+  },
+  hero: {
+    heading: 'I build ideas into working digital products.',
+    supportingText:
+      'I work across product thinking, AI-assisted development and frontend implementation to turn product concepts into functional, thoughtfully designed digital experiences.',
+    primaryCta: 'Explore my work',
+    secondaryCta: 'Get in touch',
+    colophon: [
+      {
+        label: 'Status',
+        value: 'Available for freelance & contract work',
+      },
+      {
+        label: 'Education',
+        value: 'B.Tech ECE · Graphic Era University, 2024',
+      },
+      {
+        label: 'Core focus',
+        value: 'Frontend prototypes, product workflows & AI interfaces',
+      },
+    ],
+  },
+  projects: [
+    {
+      id: 'prepstack',
+      index: '01',
+      name: 'PrepStack',
+      category: 'Data Intelligence Platform',
+      description:
+        'Built a browser-based data analysis application that enables users to upload datasets, inspect data quality, prepare data and perform goal-oriented analysis.',
+      previewVariant: 'prepstack',
+      year: '2026',
+      capabilities: [
+        'CSV ingestion and local data processing',
+        'Automated data profiling',
+        'Data quality checks',
+        'Reversible data preparation',
+        'Goal-based analysis planning',
+        'Statistical summaries and downloadable results',
+      ],
+      techStack: [
+        'HTML5',
+        'CSS3',
+        'Vanilla JavaScript',
+        'Browser APIs',
+        'Git',
+      ],
+      scopeNote:
+        'Frontend-only prototype. Data processing and analysis execute locally in the browser.',
+      // liveDemoUrl: 'https://...',
+      // githubUrl: 'https://github.com/...',
+    },
+    {
+      id: 'mylog',
+      index: '02',
+      name: 'MyLog',
+      category: 'Product Management / Developer Tools',
+      description:
+        'Designed and developed an interactive project management and development memory workspace for independent developers and AI-assisted builders.',
+      previewVariant: 'mylog',
+      year: '2026',
+      capabilities: [
+        'Project planning and task management',
+        'Development documentation and decision tracking',
+        'Meeting notes and quick capture',
+        'Project reviews and proposals',
+        'Development continuity and artifact management',
+      ],
+      techStack: [
+        'React 19',
+        'JavaScript',
+        'JSX',
+        'CSS',
+        'Vite',
+        'Node.js',
+        'Git',
+      ],
+      scopeNote:
+        'Interactive frontend prototype with simulated services and browser-local persistence.',
+      // liveDemoUrl: 'https://...',
+      // githubUrl: 'https://github.com/...',
+    },
+    {
+      id: 'slm-assistant',
+      index: '03',
+      name: 'SLM Assistant',
+      category: 'AI Product Prototype',
+      description:
+        'Developed a responsive conversational assistant interface exploring context-aware interactions, response styles and conversational continuity.',
+      previewVariant: 'slm-assistant',
+      year: '2025',
+      capabilities: [
+        'Interactive conversational interface',
+        'Context and response-style demonstrations',
+        'Conversation state and session persistence',
+        'Transcript export',
+        'Development notebook and model evaluation planning',
+      ],
+      techStack: [
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'Browser APIs',
+        'Node.js',
+        'Git',
+      ],
+      scopeNote:
+        'Frontend prototype with scripted responses. Live model inference, model training and SLM integration are planned.',
+      // liveDemoUrl: 'https://...',
+      // githubUrl: 'https://github.com/...',
+    },
+    {
+      id: 'crochet-business-website',
+      index: '04',
+      name: 'Crochet Business Website',
+      category: 'Business Website',
+      description:
+        'Designed and developed a website for a small handmade crochet business, translating its products and brand identity into a digital experience.',
+      previewVariant: 'crochet-site',
+      year: '2025',
+      capabilities: [
+        'Editable placeholder — add verified capability 01',
+        'Editable placeholder — add verified capability 02',
+        'Editable placeholder — add verified capability 03',
+      ],
+      techStack: ['Editable placeholder — verify stack used'],
+      scopeNote:
+        'Project-specific capabilities, technology stack, and live links are editable placeholders pending verification.',
+      // liveDemoUrl: 'https://...',
+      // githubUrl: 'https://github.com/...',
+    },
+    {
+      id: 'wordway',
+      index: '05',
+      name: 'WordWay',
+      category: 'Educational Gaming / Interactive Learning Platform',
+      description:
+        'Designed and developed WordWay, an interactive vocabulary and language-learning game that helps students strengthen their English skills through progressive challenges, puzzles and game-based learning.',
+      // imageSrc: '/screenshots/wordway.png',
+      // imageAlt: 'WordWay Quest Map and interactive vocabulary gameplay screenshot',
+      previewVariant: 'wordway',
+      year: '2026',
+      capabilities: [
+        'Eight exam-preparation learning realms',
+        '128 progressive Quest Map stages',
+        'Multiple game modes covering vocabulary, spelling and grammar',
+        'Daily challenges, achievements and progression systems',
+        'Global and weekly leaderboards',
+        'Shareable friend challenge links',
+        'Offline gameplay and installable PWA experience',
+        'Cloud-based progress synchronisation',
+      ],
+      techStack: [
+        'React 19',
+        'TypeScript',
+        'Tailwind CSS 4',
+        'Vite 8',
+        'Firebase Auth & Cloud Firestore',
+        'PWA / Workbox',
+        'Web Audio & Speech APIs',
+      ],
+      stackDetails: [
+        { label: 'Frontend & styling', items: ['React 19', 'TypeScript', 'TSX', 'Tailwind CSS 4'] },
+        { label: 'Build & tooling', items: ['Vite 8', 'Node.js', 'npm', 'Git', 'GitHub'] },
+        { label: 'Cloud & offline', items: ['Firebase Authentication', 'Cloud Firestore', 'PWA', 'Workbox', 'Service Workers'] },
+        { label: 'Browser APIs', items: ['Web Audio API', 'Web Speech API', 'Vibration API'] },
+      ],
+      engineeringHighlights: [
+        'Developed multiple interactive game modes and reusable puzzle mechanics.',
+        'Implemented local game-state persistence and deterministic challenge generation.',
+        'Integrated Google authentication and Firestore-based cloud progress synchronisation.',
+        'Implemented real-time global and weekly leaderboard updates.',
+        'Built offline capabilities through Progressive Web App architecture.',
+      ],
+      scopeNote:
+        'Implemented interactive game with cloud-connected functionality (Firebase Auth, Cloud Firestore) and offline PWA gameplay.',
+      // liveDemoUrl: 'https://...',
+      // githubUrl: 'https://github.com/...',
+    },
+  ],
+  capabilities: {
+    heading: 'What I work on.',
+    intro:
+      'Turning early product ideas into clear workflows and functional frontend prototypes.',
+    items: [
+      {
+        number: '01.',
+        title: 'AI-assisted frontend development',
+        description:
+          'Building structured, maintainable interfaces using modern AI-assisted workflows and clean component code.',
+      },
+      {
+        number: '02.',
+        title: 'Rapid prototyping and MVP development',
+        description:
+          'Translating early requirements and product hypotheses into interactive, testable browser prototypes.',
+      },
+      {
+        number: '03.',
+        title: 'Product thinking and workflow design',
+        description:
+          'Shaping information architecture, user flows and practical feature scope before writing interface code.',
+      },
+      {
+        number: '04.',
+        title: 'Responsive interface development',
+        description:
+          'Implementing accessible layouts and clear typographic hierarchy across desktop, tablet and mobile viewports.',
+      },
+      {
+        number: '05.',
+        title: 'Data processing and client-side application logic',
+        description:
+          'Handling CSV parsing, local persistence, state transitions and interactive logic directly in the browser.',
+      },
+      {
+        number: '06.',
+        title: 'AI product interface development',
+        description:
+          'Designing calm, structured interfaces for conversational assistants, context controls and AI-native tools.',
+      },
+    ],
+  },
+  toolkit: {
+    heading: 'Technical toolkit',
+    note: 'Core technologies used across projects, applied per project scope.',
+    groups: [
+      {
+        category: 'Frontend & styling',
+        items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'JSX', 'TSX', 'Tailwind CSS'],
+      },
+      {
+        category: 'Cloud, offline & browser APIs',
+        items: ['Firebase Authentication', 'Cloud Firestore', 'PWA', 'Workbox', 'Service Workers', 'Web Audio / Speech APIs'],
+      },
+      {
+        category: 'Development tools',
+        items: ['Vite', 'Node.js', 'npm'],
+      },
+      {
+        category: 'AI-assisted development & workflow',
+        items: ['OpenAI Codex', 'Google AI Studio', 'Git', 'GitHub'],
+      },
+      // Uncomment once deployment to Cloudflare Pages is completed:
+      // {
+      //   category: 'Deployment',
+      //   items: ['Cloudflare Pages'],
+      // },
+    ],
+  },
+  about: {
+    heading: 'A little about how I build.',
+    paragraphs: [
+      "I'm interested in the intersection of product thinking, technology and design.",
+      'I enjoy taking complex ideas, understanding the underlying problem and translating them into clear, functional digital experiences.',
+      'My approach combines structured product thinking, AI-assisted development and an emphasis on usability.',
+    ],
+    portrait: null,
+    // Optional personal portrait (add image path when ready):
+    // portrait: {
+    //   src: '/your-portrait.jpg',
+    //   alt: 'Portrait description',
+    //   caption: 'Working across product framing, interface systems and code.',
+    // },
+  },
+  contact: {
+    heading: 'Have something in mind?',
+    supportingText:
+      "I'm open to interesting projects, collaborations, freelance opportunities and short-term contracts.",
+    email: 'hello@ridhishatyagi.dev',
+    githubUrl: 'https://github.com/your-username',
+    githubHandle: 'github.com/your-username',
+    linkedinUrl: 'https://linkedin.com/in/your-profile',
+    linkedinHandle: 'linkedin.com/in/your-profile',
+  },
+  footer: {
+    copyrightYear: '2026',
+  },
+};
