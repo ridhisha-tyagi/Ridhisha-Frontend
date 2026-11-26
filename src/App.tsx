@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
+import { Resume } from './components/Resume';
 import { SelectedWork } from './components/SelectedWork';
 import { PORTFOLIO_DATA, ProjectItem } from './data/portfolio';
 
@@ -42,6 +43,11 @@ export default function App() {
         <About
           about={PORTFOLIO_DATA.about}
           identity={PORTFOLIO_DATA.identity}
+        />
+
+        <Resume
+          resume={PORTFOLIO_DATA.resume}
+          toolkit={PORTFOLIO_DATA.toolkit}
         />
 
         <Contact contact={PORTFOLIO_DATA.contact} />

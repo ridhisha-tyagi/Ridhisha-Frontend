@@ -20,8 +20,9 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left editorial anchor column */}
           <div className="lg:col-span-4">
-            <p className="text-xs font-medium tracking-[0.04em] text-[#7A232E] mb-3">
-              Capabilities
+            <p className="inline-flex items-center gap-3 text-xs font-medium tracking-[0.04em] text-[#7A232E] mb-3">
+              <span aria-hidden="true" className="w-5 h-px bg-[#7A232E]" />
+              <span>Capabilities</span>
             </p>
             <h2
               id="capabilities-heading"
@@ -40,9 +41,9 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({
               {capabilities.items.map((item) => (
                 <li
                   key={item.number}
-                  className="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline"
+                  className="py-6 sm:py-7 px-3 -mx-3 rounded-[2px] hover:bg-[#F5F1E8]/75 transition-colors duration-200 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline"
                 >
-                  <span className="sm:col-span-2 font-serif text-lg text-[#7A232E] tabular-nums">
+                  <span className="sm:col-span-2 font-serif italic text-lg text-[#7A232E] tabular-nums">
                     {item.number}
                   </span>
                   <div className="sm:col-span-10">
@@ -59,8 +60,8 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({
           </div>
         </div>
 
-        {/* Concise Technical Toolkit Strip */}
-        <div className="mt-16 sm:mt-20 pt-12 border-t border-[#E5DFD5] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        {/* Framed Technical Toolkit Dossier */}
+        <div className="mt-16 sm:mt-20 pt-14 border-t border-[#E5DFD5] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-4">
             <h3 className="font-serif text-2xl font-normal tracking-[-0.015em] text-[#191715]">
               {toolkit.heading}
@@ -70,11 +71,11 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({
             </p>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
+          <div className="lg:col-span-8 border border-[#E2DBD0] bg-[#F5F1E9]/60 p-6 sm:p-8 rounded-[2px] grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
             {toolkit.groups.map((group) => (
               <div
                 key={group.category}
-                className="border-t border-[#E5DFD5] pt-4"
+                className="border-t border-[#E2DBD0] pt-4"
               >
                 <p className="text-xs font-medium text-[#7A232E] tracking-[0.02em]">
                   {group.category}

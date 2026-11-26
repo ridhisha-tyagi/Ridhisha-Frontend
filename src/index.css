@@ -36,4 +36,15 @@
     outline: 2px solid #7A232E;
     outline-offset: 3px;
   }
+
+  @media print {
+    header {
+      position: static !important;
+      border-bottom: 1px solid #d8d1c5;
+    }
+
+    body {
+      background-color: #ffffff;
+    }
+  }
 }

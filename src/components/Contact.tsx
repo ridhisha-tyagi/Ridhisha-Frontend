@@ -75,8 +75,8 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
 
           {/* Right direct channels */}
           <div className="lg:col-span-5 lg:pt-2">
-            <div className="border-t border-[#FAF8F4]/15 divide-y divide-[#FAF8F4]/15">
-              <div className="py-5 flex items-baseline justify-between gap-4">
+            <div className="border border-[#FAF8F4]/14 bg-[#FAF8F4]/[0.025] p-6 sm:p-7 rounded-[2px] divide-y divide-[#FAF8F4]/14">
+              <div className="pb-4 flex items-baseline justify-between gap-4">
                 <span className="text-xs font-medium tracking-[0.03em] text-[#A8A095]">
                   Email
                 </span>
@@ -88,7 +88,7 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
                 </a>
               </div>
 
-              <div className="py-5 flex items-baseline justify-between gap-4">
+              <div className="py-4 flex items-baseline justify-between gap-4">
                 <span className="text-xs font-medium tracking-[0.03em] text-[#A8A095]">
                   GitHub
                 </span>
@@ -96,14 +96,17 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
                   href={contact.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm sm:text-[15px] text-[#FAF8F4] hover:text-[#D9828D] transition-colors duration-150 truncate"
+                  className="group inline-flex items-center gap-1.5 text-sm sm:text-[15px] text-[#FAF8F4] hover:text-[#D9828D] transition-colors duration-150 truncate"
                 >
                   <span className="truncate">{contact.githubHandle}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
 
-              <div className="py-5 flex items-baseline justify-between gap-4">
+              <div className="pt-4 flex items-baseline justify-between gap-4">
                 <span className="text-xs font-medium tracking-[0.03em] text-[#A8A095]">
                   LinkedIn
                 </span>
@@ -111,10 +114,13 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
                   href={contact.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm sm:text-[15px] text-[#FAF8F4] hover:text-[#D9828D] transition-colors duration-150 truncate"
+                  className="group inline-flex items-center gap-1.5 text-sm sm:text-[15px] text-[#FAF8F4] hover:text-[#D9828D] transition-colors duration-150 truncate"
                 >
                   <span className="truncate">{contact.linkedinHandle}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>

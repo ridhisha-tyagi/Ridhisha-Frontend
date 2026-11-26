@@ -83,6 +83,27 @@ export interface PortfolioConfig {
       caption: string;
     } | null;
   };
+  resume: {
+    heading: string;
+    summary: string;
+    /**
+     * Optional path to a static PDF resume file (e.g. '/Ridhisha-Tyagi-Resume.pdf' in public/).
+     * When omitted, the button opens the browser's clean Print / Save as PDF view.
+     */
+    pdfUrl?: string;
+    education: {
+      period: string;
+      degree: string;
+      institution: string;
+      notes?: string;
+    }[];
+    experience: {
+      period: string;
+      role: string;
+      context: string;
+      highlights: string[];
+    }[];
+  };
   contact: {
     heading: string;
     supportingText: string;
@@ -368,6 +389,40 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
     //   alt: 'Portrait description',
     //   caption: 'Working across product framing, interface systems and code.',
     // },
+  },
+  resume: {
+    heading: 'Education & experience.',
+    summary:
+      'Academic foundation, independent product builds, and practical frontend capabilities.',
+    // pdfUrl: '/Ridhisha-Tyagi-Resume.pdf',
+    education: [
+      {
+        period: '2024',
+        degree: 'B.Tech in Electronics & Communication Engineering (ECE)',
+        institution: 'Graphic Era University',
+      },
+    ],
+    experience: [
+      {
+        period: '2025 — 2026',
+        role: 'AI-Assisted Product & Frontend Developer',
+        context: 'Independent Projects',
+        highlights: [
+          'Designed and built WordWay, an interactive English vocabulary game using React 19, TypeScript, Tailwind CSS 4, Firebase Authentication, Cloud Firestore, and offline PWA architecture.',
+          'Developed PrepStack, a browser-based CSV profiling and reversible data preparation application using HTML5, CSS3, Vanilla JavaScript, and Browser APIs.',
+          'Built MyLog, a React 19 and Vite workspace prototype for builder task planning, decision logging, and development continuity.',
+          'Created SLM Assistant, a responsive conversational prototype exploring context controls, session persistence, and transcript export.',
+          'Designed and developed a brand and storefront website for a small handmade crochet business.',
+        ],
+      },
+      // Add formal roles or internships here as needed:
+      // {
+      //   period: '2024 — 2025',
+      //   role: 'Role Title',
+      //   context: 'Company or Organization',
+      //   highlights: ['Key contribution or deliverable'],
+      // },
+    ],
   },
   contact: {
     heading: 'Have something in mind?',

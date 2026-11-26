@@ -22,8 +22,9 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
         {/* Editorial Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 sm:mb-16">
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium tracking-[0.04em] text-[#7A232E] mb-3">
-              Selected work
+            <p className="inline-flex items-center gap-3 text-xs font-medium tracking-[0.04em] text-[#7A232E] mb-3">
+              <span aria-hidden="true" className="w-5 h-px bg-[#7A232E]" />
+              <span>Selected work</span>
             </p>
             <h2
               id="selected-work-heading"
@@ -38,7 +39,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
           </p>
         </div>
 
-        {/* Aligned 2-column Editorial Gallery with uniform card sizing */}
+        {/* Aligned 2-column Editorial Gallery with matted print framing */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 sm:gap-y-16 items-stretch">
           {projects.map((project) => (
             <article key={project.id} className="group flex flex-col h-full">
@@ -46,20 +47,22 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
                 type="button"
                 onClick={() => onSelectProject(project)}
                 aria-label={`Inspect ${project.name} capabilities and details`}
-                className="block w-full aspect-[4/3] border border-[#DFD8CB] group-hover:border-[#7A232E]/60 overflow-hidden bg-[#F2EDE3] rounded-[2px] text-left transition-colors duration-200 cursor-pointer shrink-0"
+                className="block w-full p-2.5 border border-[#DFD8CB] group-hover:border-[#7A232E]/65 bg-[#F4F0E7] rounded-[2px] text-left transition-colors duration-200 cursor-pointer shrink-0"
               >
-                <ProjectPreview
-                  variant={project.previewVariant}
-                  name={project.name}
-                  imageSrc={project.imageSrc}
-                  imageAlt={project.imageAlt}
-                />
+                <div className="w-full aspect-[4/3] border border-[#E4DDD0] overflow-hidden bg-[#F2EDE3]">
+                  <ProjectPreview
+                    variant={project.previewVariant}
+                    name={project.name}
+                    imageSrc={project.imageSrc}
+                    imageAlt={project.imageAlt}
+                  />
+                </div>
               </button>
 
               <div className="mt-5 pt-4 border-t border-[#E5DFD5] flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-4 text-xs text-[#6B645B]">
                   <span>
-                    <span className="tabular-nums text-[#7A232E] font-medium">
+                    <span className="font-serif italic text-sm text-[#7A232E] tabular-nums">
                       {project.index}
                     </span>
                     <span aria-hidden="true" className="mx-2 text-[#C4BCB0]">

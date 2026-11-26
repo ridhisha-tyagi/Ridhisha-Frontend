@@ -15,13 +15,14 @@ export const About: React.FC<AboutProps> = ({ about, identity }) => {
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="py-20 sm:py-28"
+        className="py-20 sm:py-28 border-b border-[#E5DFD5]"
       >
         <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-4">
-              <p className="text-xs font-medium tracking-[0.04em] text-[#7A232E] mb-3">
-                About
+              <p className="inline-flex items-center gap-3 text-xs font-medium tracking-[0.04em] text-[#7A232E] mb-3">
+                <span aria-hidden="true" className="w-5 h-px bg-[#7A232E]" />
+                <span>About</span>
               </p>
               <h2
                 id="about-heading"
