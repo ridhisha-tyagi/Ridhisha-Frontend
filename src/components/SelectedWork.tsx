@@ -33,9 +33,9 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
               Projects shaped from concept to working frontend.
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm sm:text-[15px] leading-[1.65] text-[#5C574F] max-w-[44ch] lg:justify-self-end">
-            Each project summarizes what was built, the technologies used, and
-            what the current implementation supports.
+          <p className="lg:col-span-5 text-sm sm:text-[15px] leading-[1.65] text-[#5C574F] max-w-[46ch] lg:justify-self-end">
+            Working browser prototypes and live web applications—launch
+            available live demos directly or inspect capabilities and scope.
           </p>
         </div>
 
@@ -70,7 +70,19 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
                     </span>
                     <span>{project.category}</span>
                   </span>
-                  <span className="tabular-nums shrink-0">{project.year}</span>
+                  <span className="tabular-nums shrink-0">
+                    {project.liveDemoUrl && (
+                      <>
+                        <span className="font-medium text-[#7A232E]">
+                          Live demo
+                        </span>
+                        <span aria-hidden="true" className="mx-1.5 text-[#C4BCB0]">
+                          ·
+                        </span>
+                      </>
+                    )}
+                    {project.year}
+                  </span>
                 </div>
 
                 <h3 className="mt-2.5 font-serif text-2xl sm:text-[26px] font-normal tracking-[-0.015em] text-[#191715]">
@@ -100,37 +112,53 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
                     </p>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#191715] hover:text-[#7A232E] border-b border-[#191715]/30 hover:border-[#7A232E] pb-0.5 transition-colors duration-150 cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Project details</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </button>
-
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
                     {project.liveDemoUrl ? (
-                      <a
-                        href={project.liveDemoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-medium text-[#7A232E] hover:text-[#5F1A23] transition-colors duration-150 whitespace-nowrap"
-                      >
-                        <span>Live demo</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
+                      <>
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-[#7A232E] hover:bg-[#621B24] text-[#FAF8F4] text-xs font-medium rounded-[2px] transition-colors duration-150 whitespace-nowrap"
+                        >
+                          <span>Try live demo</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#191715] hover:text-[#7A232E] border-b border-[#191715]/30 hover:border-[#7A232E] pb-0.5 transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                        >
+                          <span>Project details</span>
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
+                        </button>
+                      </>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project)}
-                        className="text-xs font-medium text-[#6B645B] hover:text-[#191715] transition-colors duration-150 cursor-pointer whitespace-nowrap"
-                      >
-                        Live demo (pending)
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#191715] hover:text-[#7A232E] border-b border-[#191715]/30 hover:border-[#7A232E] pb-0.5 transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                        >
+                          <span>Project details</span>
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="text-xs font-medium text-[#6B645B] hover:text-[#191715] transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                        >
+                          Live demo (pending)
+                        </button>
+                      </>
                     )}
 
                     {project.githubUrl && (

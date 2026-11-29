@@ -168,9 +168,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7A232E] hover:text-[#621B24] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#7A232E] hover:bg-[#621B24] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-150 whitespace-nowrap"
               >
-                <span>Open live demo</span>
+                <span>Try live demo</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             ) : (

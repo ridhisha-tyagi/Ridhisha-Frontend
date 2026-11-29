@@ -143,7 +143,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       },
       {
         label: 'Core focus',
-        value: 'Frontend prototypes, product workflows & AI interfaces',
+        value: 'Working browser prototypes, live demos & AI interfaces',
       },
     ],
   },
@@ -174,7 +174,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Frontend-only prototype. Data processing and analysis execute locally in the browser.',
-      // liveDemoUrl: 'https://...',
+      liveDemoUrl: 'https://prepstack.ridhisha.in/',
       // githubUrl: 'https://github.com/...',
     },
     {
@@ -301,7 +301,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Implemented interactive game with cloud-connected functionality (Firebase Auth, Cloud Firestore) and offline PWA gameplay.',
-      // liveDemoUrl: 'https://...',
+      liveDemoUrl: 'https://wordway.ridhisha.in/',
       // githubUrl: 'https://github.com/...',
     },
   ],
