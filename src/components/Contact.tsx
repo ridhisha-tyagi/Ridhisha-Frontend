@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react';
 import { PortfolioConfig } from '../data/portfolio';
 
 interface ContactProps {
@@ -8,10 +8,22 @@ interface ContactProps {
 
 export const Contact: React.FC<ContactProps> = ({ contact }) => {
   const [copied, setCopied] = useState(false);
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [subject, setSubject] = useState('Project inquiry');
+  const [message, setMessage] = useState(
+    'Hi Ridhisha,\n\nI came across your portfolio and would like to connect regarding ',
+  );
 
-  const mailtoDraftHref = `mailto:${contact.email}?subject=${encodeURIComponent(
-    'Project inquiry',
-  )}&body=${encodeURIComponent('Hi Ridhisha,\n\nI came across your portfolio and would like to connect regarding ')}`;
+  const encodedSubject = encodeURIComponent(subject);
+  const encodedBody = encodeURIComponent(message);
+
+  const mailtoDraftHref = `mailto:${contact.email}?subject=${encodedSubject}&body=${encodedBody}`;
+  const gmailDraftHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    contact.email,
+  )}&su=${encodedSubject}&body=${encodedBody}`;
+  const outlookDraftHref = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(
+    contact.email,
+  )}&subject=${encodedSubject}&body=${encodedBody}`;
 
   const handleCopyEmail = async () => {
     try {
@@ -19,7 +31,6 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback if clipboard API is unavailable
       setCopied(false);
     }
   };
@@ -49,13 +60,15 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href={mailtoDraftHref}
-                className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#7A232E] hover:bg-[#8E2A37] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-200 whitespace-nowrap"
+              <button
+                type="button"
+                aria-expanded={composerOpen}
+                onClick={() => setComposerOpen((prev) => !prev)}
+                className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#7A232E] hover:bg-[#8E2A37] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-200 cursor-pointer whitespace-nowrap"
               >
+                <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>Send an email</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              </button>
 
               <button
                 type="button"
@@ -75,6 +88,89 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
                 )}
               </button>
             </div>
+
+            {/* Draft & Mail App Chooser */}
+            {composerOpen && (
+              <div className="mt-6 border border-[#FAF8F4]/18 bg-[#FAF8F4]/[0.035] p-5 sm:p-6 rounded-[2px] max-w-[540px]">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#FAF8F4]/12">
+                  <p className="text-xs font-medium tracking-[0.03em] text-[#D9828D]">
+                    Compose draft to {contact.email}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setComposerOpen(false)}
+                    aria-label="Close email draft composer"
+                    className="p-1 text-[#A8A095] hover:text-[#FAF8F4] transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="mt-4 space-y-3.5">
+                  <div>
+                    <label
+                      htmlFor="contact-draft-subject"
+                      className="block text-xs text-[#A8A095] mb-1.5"
+                    >
+                      Subject
+                    </label>
+                    <input
+                      id="contact-draft-subject"
+                      type="text"
+                      value={subject}
+                      onChange={(e) => setSubject(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#191715] border border-[#FAF8F4]/20 focus:border-[#D9828D] text-sm text-[#FAF8F4] rounded-[2px] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-draft-body"
+                      className="block text-xs text-[#A8A095] mb-1.5"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-draft-body"
+                      rows={3}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#191715] border border-[#FAF8F4]/20 focus:border-[#D9828D] text-sm text-[#FAF8F4] rounded-[2px] focus:outline-none resize-y"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[#FAF8F4]/12 flex flex-wrap items-center gap-3">
+                  <a
+                    href={gmailDraftHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#7A232E] hover:bg-[#8E2A37] text-[#FAF8F4] text-xs font-medium rounded-[2px] transition-colors whitespace-nowrap"
+                  >
+                    <span>Open in Gmail</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={outlookDraftHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#FAF8F4]/25 hover:border-[#FAF8F4]/55 text-[#FAF8F4] text-xs font-medium rounded-[2px] transition-colors whitespace-nowrap"
+                  >
+                    <span>Open in Outlook</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={mailtoDraftHref}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#FAF8F4]/25 hover:border-[#FAF8F4]/55 text-[#EAE4D9] text-xs font-medium rounded-[2px] transition-colors whitespace-nowrap"
+                  >
+                    <span>Default mail app</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Right direct channels */}
@@ -84,12 +180,13 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
                 <span className="text-xs font-medium tracking-[0.03em] text-[#A8A095]">
                   Email
                 </span>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="text-sm sm:text-[15px] text-[#FAF8F4] hover:text-[#D9828D] transition-colors duration-150 truncate"
+                <button
+                  type="button"
+                  onClick={() => setComposerOpen(true)}
+                  className="text-sm sm:text-[15px] text-[#FAF8F4] hover:text-[#D9828D] transition-colors duration-150 truncate cursor-pointer text-right"
                 >
                   {contact.email}
-                </a>
+                </button>
               </div>
 
               <div className="py-4 flex items-baseline justify-between gap-4">
