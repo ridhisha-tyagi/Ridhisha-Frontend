@@ -181,7 +181,7 @@ const ConceptualComposition: React.FC<{ variant: PreviewVariant }> = ({
       return (
         <div className="relative w-full h-full bg-[#F4EFE5] p-5 sm:p-7 flex flex-col justify-between overflow-hidden select-none">
           <div className="flex items-center justify-between text-[11px] tracking-[0.04em] text-[#6A6359]">
-            <span>Concept Study — Craft Lookbook</span>
+            <span>Concept Study — Pink Threads</span>
             <span className="font-serif italic text-xs text-[#7A232E] tabular-nums">
               04
             </span>
@@ -224,8 +224,8 @@ const ConceptualComposition: React.FC<{ variant: PreviewVariant }> = ({
           </div>
 
           <div className="flex items-center justify-between border-t border-[#DED7C9] pt-2.5 text-[11px] text-[#6A6359]">
-            <span>Placeholder Preview Composition</span>
-            <span>Textile · Storefront</span>
+            <span>Placeholder — Add Website Screenshot</span>
+            <span>Client Work · Live Website</span>
           </div>
         </div>
       );

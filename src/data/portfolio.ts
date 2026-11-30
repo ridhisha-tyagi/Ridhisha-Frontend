@@ -239,21 +239,25 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
     {
       id: 'crochet-business-website',
       index: '04',
-      name: 'Crochet Business Website',
-      category: 'Business Website',
+      name: 'Business Website',
+      category: 'Client Work · Handmade Crochet',
       description:
-        'Designed and developed a website for a small handmade crochet business, translating its products and brand identity into a digital experience.',
+        'Real client website designed and developed for a small handmade crochet business (Pink Threads), translating its products and brand identity into a live web experience.',
       previewVariant: 'crochet-site',
       year: '2025',
       capabilities: [
-        'Editable placeholder — add verified capability 01',
-        'Editable placeholder — add verified capability 02',
-        'Editable placeholder — add verified capability 03',
+        'Real live website built for an independent handmade crochet business',
+        'Brand identity and handmade product presentation',
+        'Responsive client web experience deployed on Cloudflare Workers',
       ],
-      techStack: ['Editable placeholder — verify stack used'],
+      techStack: [
+        'Frontend Web Development',
+        'Responsive Design',
+        'Cloudflare Workers',
+      ],
       scopeNote:
-        'Project-specific capabilities, technology stack, and live links are editable placeholders pending verification.',
-      // liveDemoUrl: 'https://...',
+        'Real client work — live website deployed for Pink Threads.',
+      liveDemoUrl: 'https://pink-threads.reachs.workers.dev/',
       // githubUrl: 'https://github.com/...',
     },
     {
@@ -412,7 +416,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
           'Developed PrepStack, a browser-based CSV profiling and reversible data preparation application using HTML5, CSS3, Vanilla JavaScript, and Browser APIs.',
           'Built MyLog, a React 19 and Vite workspace prototype for builder task planning, decision logging, and development continuity.',
           'Created SLM Assistant, a responsive conversational prototype exploring context controls, session persistence, and transcript export.',
-          'Designed and developed a brand and storefront website for a small handmade crochet business.',
+          'Designed and built a real live client business website (Pink Threads) for a small handmade crochet business.',
         ],
       },
       // Add formal roles or internships here as needed:
