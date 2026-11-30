@@ -16,7 +16,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="py-20 sm:py-28 border-b border-[#E5DFD5]"
+      className="py-14 sm:py-20"
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12">
         {/* Editorial Section Header */}

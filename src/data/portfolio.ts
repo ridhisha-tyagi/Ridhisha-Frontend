@@ -435,8 +435,8 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
     email: 'hello@ridhisha.in',
     githubUrl: 'https://github.com/your-username',
     githubHandle: 'github.com/your-username',
-    linkedinUrl: 'https://linkedin.com/in/your-profile',
-    linkedinHandle: 'linkedin.com/in/your-profile',
+    linkedinUrl: 'https://www.linkedin.com/in/ridhisha-tyagi-20ri10',
+    linkedinHandle: 'linkedin.com/in/ridhisha-tyagi-20ri10',
   },
   footer: {
     copyrightYear: '2026',

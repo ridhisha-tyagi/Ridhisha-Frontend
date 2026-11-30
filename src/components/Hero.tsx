@@ -1,18 +1,24 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PortfolioConfig } from '../data/portfolio';
+import { StageId } from '../data/stages';
 
 interface HeroProps {
   identity: PortfolioConfig['identity'];
   hero: PortfolioConfig['hero'];
+  onNavigateStage: (stage: StageId) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ identity, hero }) => {
+export const Hero: React.FC<HeroProps> = ({
+  identity,
+  hero,
+  onNavigateStage,
+}) => {
   return (
     <section
-      id="top"
+      id="overview"
       aria-labelledby="hero-heading"
-      className="pt-20 pb-24 sm:pt-28 sm:pb-32 lg:pt-32 lg:pb-36 border-b border-[#E5DFD5]"
+      className="py-16 sm:py-24 lg:py-28"
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
@@ -36,24 +42,34 @@ export const Hero: React.FC<HeroProps> = ({ identity, hero }) => {
               {hero.supportingText}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6 sm:gap-9">
-              <a
-                href="#work"
-                className="group inline-flex items-center gap-3 px-6 py-3.5 bg-[#7A232E] hover:bg-[#621B24] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-200 whitespace-nowrap shrink-0"
+            <div className="mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
+              <button
+                type="button"
+                onClick={() => onNavigateStage('work')}
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#7A232E] hover:bg-[#621B24] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>{hero.primaryCta}</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                 />
-              </a>
+              </button>
 
-              <a
-                href="#contact"
-                className="py-1.5 text-sm font-medium text-[#191715] hover:text-[#7A232E] border-b border-[#191715]/35 hover:border-[#7A232E] transition-colors duration-200 whitespace-nowrap shrink-0"
+              <button
+                type="button"
+                onClick={() => onNavigateStage('resume')}
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#D8D1C5] bg-[#FAF8F4] hover:border-[#191715] text-[#191715] text-sm font-medium rounded-[2px] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
               >
-                {hero.secondaryCta}
-              </a>
+                <span>View resume</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigateStage('contact')}
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#D8D1C5] bg-[#FAF8F4] hover:border-[#7A232E] hover:text-[#7A232E] text-[#191715] text-sm font-medium rounded-[2px] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <span>{hero.secondaryCta}</span>
+              </button>
             </div>
           </div>
 
@@ -65,7 +81,7 @@ export const Hero: React.FC<HeroProps> = ({ identity, hero }) => {
                   Overview
                 </span>
                 <span className="font-serif italic text-xs text-[#6E685F]">
-                  2026
+                  Stage 01
                 </span>
               </div>
 

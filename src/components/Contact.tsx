@@ -39,7 +39,7 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-[#191715] text-[#FAF8F4] py-20 sm:py-28"
+      className="bg-[#191715] text-[#FAF8F4] py-16 sm:py-24"
     >
       <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

@@ -15,7 +15,7 @@ export const About: React.FC<AboutProps> = ({ about, identity }) => {
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="py-20 sm:py-28 border-b border-[#E5DFD5]"
+        className="py-14 sm:py-20"
       >
         <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

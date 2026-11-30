@@ -38,9 +38,9 @@
   }
 
   @media print {
-    header {
-      position: static !important;
-      border-bottom: 1px solid #d8d1c5;
+    header,
+    .print\:hidden {
+      display: none !important;
     }
 
     body {
@@ -48,3 +48,25 @@
     }
   }
 }
+
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-enter {
+  animation: stageEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-enter {
+    animation: none;
+  }
+}
+
