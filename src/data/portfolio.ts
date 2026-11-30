@@ -432,7 +432,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
     heading: 'Have something in mind?',
     supportingText:
       "I'm open to interesting projects, collaborations, freelance opportunities and short-term contracts.",
-    email: 'hello@ridhishatyagi.dev',
+    email: 'hello@ridhisha.in',
     githubUrl: 'https://github.com/your-username',
     githubHandle: 'github.com/your-username',
     linkedinUrl: 'https://linkedin.com/in/your-profile',

@@ -9,6 +9,10 @@ interface ContactProps {
 export const Contact: React.FC<ContactProps> = ({ contact }) => {
   const [copied, setCopied] = useState(false);
 
+  const mailtoDraftHref = `mailto:${contact.email}?subject=${encodeURIComponent(
+    'Project inquiry',
+  )}&body=${encodeURIComponent('Hi Ridhisha,\n\nI came across your portfolio and would like to connect regarding ')}`;
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(contact.email);
@@ -46,7 +50,7 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
-                href={`mailto:${contact.email}`}
+                href={mailtoDraftHref}
                 className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#7A232E] hover:bg-[#8E2A37] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-200 whitespace-nowrap"
               >
                 <span>Send an email</span>
