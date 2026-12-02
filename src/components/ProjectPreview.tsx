@@ -321,18 +321,20 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
 
   if (imageSrc && !imgError) {
     return (
-      <img
-        src={imageSrc}
-        alt={imageAlt || `${name} preview`}
-        referrerPolicy="no-referrer"
-        onError={() => setImgError(true)}
-        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-      />
+      <div className="w-full h-full bg-[#FAF8F4] flex items-center justify-center p-2">
+        <img
+          src={imageSrc}
+          alt={imageAlt || `${name} preview`}
+          referrerPolicy="no-referrer"
+          onError={() => setImgError(true)}
+          className="w-full h-full object-contain"
+        />
+      </div>
     );
   }
 
   return (
-    <div className="w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.015]">
+    <div className="w-full h-full">
       <ConceptualComposition variant={variant} />
     </div>
   );

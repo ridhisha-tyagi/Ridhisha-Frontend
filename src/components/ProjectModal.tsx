@@ -70,7 +70,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {/* Visual preview */}
-        <div className="mt-6 aspect-[16/10] w-full border border-[#E3DDD2] overflow-hidden bg-[#F2EDE3]">
+        <div
+          className={`mt-6 aspect-[16/10] w-full border border-[#E3DDD2] overflow-hidden ${
+            project.imageSrc ? 'bg-[#FAF8F4]' : 'bg-[#F2EDE3]'
+          }`}
+        >
           <ProjectPreview
             variant={project.previewVariant}
             name={project.name}

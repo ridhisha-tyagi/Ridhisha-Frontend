@@ -210,10 +210,12 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
     {
       id: 'slm-assistant',
       index: '03',
-      name: 'SLM Assistant',
-      category: 'AI Product Prototype',
+      name: 'Aide',
+      category: 'AI Product Prototype · SLM',
       description:
         'Developed a responsive conversational assistant interface exploring context-aware interactions, response styles and conversational continuity.',
+      imageSrc: '/assets/aistudio/image_b48a2e59.png',
+      imageAlt: 'Aide interactive SLM prototype dark workspace screenshot',
       previewVariant: 'slm-assistant',
       year: '2025',
       capabilities: [
@@ -233,7 +235,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Frontend prototype with scripted responses. Live model inference, model training and SLM integration are planned.',
-      // liveDemoUrl: 'https://...',
+      liveDemoUrl: 'https://aide.ridhisha.in/',
       // githubUrl: 'https://github.com/...',
     },
     {
@@ -243,6 +245,8 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       category: 'Client Work · Handmade Crochet',
       description:
         'Real client website designed and developed for a small handmade crochet business (Pink Threads), translating its products and brand identity into a live web experience.',
+      imageSrc: '/assets/aistudio/image_24f8dd90.png',
+      imageAlt: 'Pink Threads handmade crochet boutique live website screenshot',
       previewVariant: 'crochet-site',
       year: '2025',
       capabilities: [
@@ -266,9 +270,9 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       name: 'WordWay',
       category: 'Educational Gaming / Interactive Learning Platform',
       description:
-        'Designed and developed WordWay, an interactive vocabulary and language-learning game that helps students strengthen their English skills through progressive challenges, puzzles and game-based learning.',
-      // imageSrc: '/screenshots/wordway.png',
-      // imageAlt: 'WordWay Quest Map and interactive vocabulary gameplay screenshot',
+        'Designed and developed WordWay, an interactive vocabulary and language-learning game prototype that helps students strengthen their English skills through progressive challenges, puzzles and game-based learning.',
+      imageSrc: '/assets/aistudio/image_ba7dfaf4.png',
+      imageAlt: 'WordWay interactive vocabulary and grammar game prototype screen',
       previewVariant: 'wordway',
       year: '2026',
       capabilities: [
@@ -304,7 +308,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Built offline capabilities through Progressive Web App architecture.',
       ],
       scopeNote:
-        'Implemented interactive game with cloud-connected functionality (Firebase Auth, Cloud Firestore) and offline PWA gameplay.',
+        'Interactive game prototype with cloud-connected functionality (Firebase Auth, Cloud Firestore) and offline PWA gameplay.',
       liveDemoUrl: 'https://wordway.ridhisha.in/',
       // githubUrl: 'https://github.com/...',
     },
@@ -412,10 +416,10 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         role: 'AI-Assisted Product & Frontend Developer',
         context: 'Independent Projects',
         highlights: [
-          'Designed and built WordWay, an interactive English vocabulary game using React 19, TypeScript, Tailwind CSS 4, Firebase Authentication, Cloud Firestore, and offline PWA architecture.',
+          'Designed and built WordWay, an interactive English vocabulary game prototype using React 19, TypeScript, Tailwind CSS 4, Firebase Authentication, Cloud Firestore, and offline PWA architecture.',
           'Developed PrepStack, a browser-based CSV profiling and reversible data preparation application using HTML5, CSS3, Vanilla JavaScript, and Browser APIs.',
           'Built MyLog, a React 19 and Vite workspace prototype for builder task planning, decision logging, and development continuity.',
-          'Created SLM Assistant, a responsive conversational prototype exploring context controls, session persistence, and transcript export.',
+          'Created Aide, a responsive conversational SLM prototype exploring context controls, session persistence, and transcript export.',
           'Designed and built a real live client business website (Pink Threads) for a small handmade crochet business.',
         ],
       },

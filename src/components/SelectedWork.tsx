@@ -47,9 +47,15 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
                 type="button"
                 onClick={() => onSelectProject(project)}
                 aria-label={`Inspect ${project.name} capabilities and details`}
-                className="block w-full p-2.5 border border-[#DFD8CB] group-hover:border-[#7A232E]/65 bg-[#F4F0E7] rounded-[2px] text-left transition-colors duration-200 cursor-pointer shrink-0"
+                className={`block w-full p-2.5 border border-[#DFD8CB] rounded-[2px] text-left cursor-pointer shrink-0 ${
+                  project.imageSrc ? 'bg-[#FAF8F4]' : 'bg-[#F4F0E7]'
+                }`}
               >
-                <div className="w-full aspect-[4/3] border border-[#E4DDD0] overflow-hidden bg-[#F2EDE3]">
+                <div
+                  className={`w-full aspect-[4/3] border border-[#E4DDD0] overflow-hidden ${
+                    project.imageSrc ? 'bg-[#FAF8F4]' : 'bg-[#F2EDE3]'
+                  }`}
+                >
                   <ProjectPreview
                     variant={project.previewVariant}
                     name={project.name}
