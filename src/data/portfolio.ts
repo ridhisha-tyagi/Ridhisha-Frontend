@@ -184,6 +184,8 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       category: 'Product Management / Developer Tools',
       description:
         'Designed and developed an interactive project management and development memory workspace for independent developers and AI-assisted builders.',
+      imageSrc: '/assets/aistudio/image_63830e8c.png',
+      imageAlt: 'MyLog development memory workspace live web app screenshot',
       previewVariant: 'mylog',
       year: '2026',
       capabilities: [
@@ -204,7 +206,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Interactive frontend prototype with simulated services and browser-local persistence.',
-      // liveDemoUrl: 'https://...',
+      liveDemoUrl: 'https://mylog.ridhisha.in/',
       // githubUrl: 'https://github.com/...',
     },
     {
