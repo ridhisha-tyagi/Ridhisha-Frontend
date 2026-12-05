@@ -129,12 +129,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {project.problem && (
               <div className="pt-4 border-t border-[#E5DFD5]">
-                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-2">
                   The problem I addressed
                 </p>
-                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
-                  {project.problem}
-                </p>
+                {Array.isArray(project.problem) ? (
+                  <ul className="space-y-2 text-sm leading-[1.6] text-[#4F4B45]">
+                    {project.problem.map((item) => (
+                      <li key={item} className="flex items-baseline gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 bg-[#7A232E] rounded-full shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
+                    {project.problem}
+                  </p>
+                )}
               </div>
             )}
 
