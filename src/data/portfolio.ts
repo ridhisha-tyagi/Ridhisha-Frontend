@@ -211,7 +211,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       scopeAndLimitations:
         'I implemented browser-local workflows, supported file imports, deterministic demo calculations, versioned saved results, interactive dashboards, and downloadable HTML reports. Processing transitions and Scout responses are simulated. Presentation previews work, but PowerPoint export does not generate a file. Spelling and date corrections demonstrate known sample cases rather than a general-purpose cleaning engine. Production authentication, server processing, collaboration, database connections, and live AI integration remain outside this frontend prototype’s scope.',
       liveDemoUrl: 'https://prepstack.ridhisha.in/',
-      // githubUrl: 'https://github.com/...',
+      githubUrl: 'https://github.com/ridhisha-tyagi/PrepStack-Portfolio-Demo',
     },
     {
       id: 'mylog',
@@ -279,7 +279,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Planned Next Steps: Real cloud database backend (PostgreSQL / Supabase integration), direct GitHub App integration for live commit and PR webhook ingestion, and a local CLI background daemon to automatically capture terminal commands and test output into MyLog sessions.',
       ],
       liveDemoUrl: 'https://mylog.ridhisha.in/',
-      // githubUrl: 'https://github.com/...',
+      githubUrl: 'https://github.com/ridhisha-tyagi/MyLog-portfolio',
     },
     {
       id: 'slm-assistant',
@@ -333,7 +333,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Planned: Actual fine-tuning (LoRA supervised fine-tuning) on Colab (Tesla T4) and live inference integration once model weights are finalized.',
       ],
       liveDemoUrl: 'https://aide.ridhisha.in/',
-      // githubUrl: 'https://github.com/...',
+      githubUrl: 'https://github.com/ridhisha-tyagi/assistant-slm-portfolio',
     },
     {
       id: 'crochet-business-website',
@@ -392,7 +392,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Admin Dashboard: Order queries and summaries are supported via a token-protected API (/api/admin/summary), with a full visual back-office portal planned for future releases.',
       ],
       liveDemoUrl: 'https://pink-threads.reachs.workers.dev/',
-      // githubUrl: 'https://github.com/...',
+      githubUrl: 'https://github.com/ridhisha-tyagi/Pink_Threads',
     },
     {
       id: 'wordway',
@@ -468,7 +468,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Still Planned / Future Roadmap: Real-time head-to-head 1v1 PvP duels using WebSockets, server-side Gemini AI integration to generate infinite contextual sentences tailored to user weaknesses, and custom user deck creation with Anki deck imports.',
       ],
       liveDemoUrl: 'https://wordway.ridhisha.in/',
-      // githubUrl: 'https://github.com/...',
+      githubUrl: 'https://github.com/ridhisha-tyagi/WordWay',
     },
   ],
   capabilities: {

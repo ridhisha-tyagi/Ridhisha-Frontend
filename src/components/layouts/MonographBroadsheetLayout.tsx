@@ -424,6 +424,18 @@ export const MonographBroadsheetLayout: React.FC<
                               <span>About project</span>
                               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
+
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#D8D1C5] bg-[#FCFBF8] hover:border-[#191715] text-[#191715] text-xs font-medium rounded-[2px] transition-colors whitespace-nowrap"
+                              >
+                                <span>GitHub</span>
+                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </a>
+                            )}
                           </div>
                         </div>
                       </article>
