@@ -25,10 +25,10 @@ export interface ProjectItem {
   engineeringHighlights?: string[];
   scopeNote: string;
   problem?: string;
-  approach?: string;
+  approach?: string | string[];
   keyDecisions?: string[];
-  whatBuilt?: string;
-  scopeAndLimitations?: string;
+  whatBuilt?: string | string[];
+  scopeAndLimitations?: string | string[];
   /**
    * Add verified live demo URL once hosted. Leave undefined while pending.
    */
@@ -251,17 +251,17 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       name: 'Aide',
       category: 'AI Product Prototype · SLM',
       description:
-        'Developed a responsive conversational assistant interface exploring context-aware interactions, response styles and conversational continuity.',
+        'Aide is an interactive portfolio prototype and product showcase for an upcoming Small Language Model (Qwen3-0.6B) assistant. Rather than static text or screenshots, Aide allows visitors to explore the rationale, training plan, grounding behavior, and frontend architecture of a bounded local SLM directly through a functional chat and inspector workspace.',
       imageSrc: '/assets/aistudio/image_b48a2e59.png',
       imageAlt: 'Aide interactive SLM prototype dark workspace screenshot',
       previewVariant: 'slm-assistant',
       year: '2025',
       capabilities: [
-        'Interactive conversational interface',
-        'Context and response-style demonstrations',
-        'Conversation state and session persistence',
-        'Transcript export',
-        'Development notebook and model evaluation planning',
+        'Interactive conversational interface with two-pane workbench',
+        'Multi-turn clarification and dynamic context updates',
+        'Grounding target vs. untuned 0.6B baseline inspection',
+        'Session persistence and conversation thread management',
+        'Settings modal for appearance, detail level and grounding context',
       ],
       techStack: [
         'HTML5',
@@ -272,7 +272,30 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Git',
       ],
       scopeNote:
-        'Frontend prototype with scripted responses. Live model inference, model training and SLM integration are planned.',
+        'Frontend prototype with authored portfolio scenarios. Fine-tuning (LoRA) and live model inference are planned.',
+      problem:
+        'Traditional AI portfolio projects often rely on generic cloud-backed wrapper chats that hide local compute constraints, latency trade-offs, and failure modes (such as hallucinations and lack of grounding in small 0.6B models). It is difficult to communicate why an SLM is chosen, how domain adaptation (LoRA) is planned, and how the UX handles missing context without an interactive, inspectable demonstration.',
+      approach: [
+        'Self-Documenting Chat: Built an interactive walkthrough where the assistant explains its own architecture and methodology when prompted.',
+        'Zero-Dependency Lightweight Core: Crafted a 100% vanilla HTML, CSS, and browser JavaScript single-page application requiring no runtime build tools or external backend services.',
+        'Dual-Mode Ergonomics: Designed a warm, polished interface supporting both Light mode and Charcoal-Sage Dark mode with persistent theme and session management.',
+      ],
+      keyDecisions: [
+        'Simulated Intelligence with Transparent Scoping: Instead of pretending to be a heavy cloud LLM, Aide explicitly labels its responses as authored portfolio scenarios while providing interactive multi-turn clarification and inspection.',
+        'Per-Turn Inspectability: Added an inspector modal on every assistant message allowing reviewers to toggle between the grounded target response and untuned 0.6B baseline risks.',
+        'Static Cloudflare-Ready Architecture: Structured the repo to compile cleanly into a zero-runtime dist/ bundle for instantaneous hosting on Cloudflare Pages or Cloudflare Workers.',
+      ],
+      whatBuilt: [
+        'A fully responsive two-pane workbench with sidebar conversation threads (sessionStorage-backed) and suggested starter prompts.',
+        'A multi-turn clarification engine that updates local context dynamically when users answer prompts like room or owner preferences.',
+        'A settings and preference dialog (⚙) for appearance, detail level, live grounding context editing, and turn anatomy inspection.',
+        'Zero-dependency Node static server (server.mjs), build script (build.mjs), and wrangler.jsonc configuration for deployment.',
+      ],
+      scopeAndLimitations: [
+        'Implemented: The entire frontend experience, interactive chat tree, clarification loops, thread management, light/dark themes, settings modal, and inspectable turn anatomy.',
+        'Simulated: The model\'s responses are currently authored portfolio scenarios demonstrating the intended Qwen3-0.6B behavior.',
+        'Planned: Actual fine-tuning (LoRA supervised fine-tuning) on Colab (Tesla T4) and live inference integration once model weights are finalized.',
+      ],
       liveDemoUrl: 'https://aide.ridhisha.in/',
       // githubUrl: 'https://github.com/...',
     },

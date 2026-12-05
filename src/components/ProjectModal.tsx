@@ -140,12 +140,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {project.approach && (
               <div className="pt-4 border-t border-[#E5DFD5]">
-                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-2">
                   My approach
                 </p>
-                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
-                  {project.approach}
-                </p>
+                {Array.isArray(project.approach) ? (
+                  <ul className="space-y-2 text-sm leading-[1.6] text-[#4F4B45]">
+                    {project.approach.map((item) => (
+                      <li key={item} className="flex items-baseline gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 bg-[#7A232E] rounded-full shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
+                    {project.approach}
+                  </p>
+                )}
               </div>
             )}
 
@@ -170,23 +184,51 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {project.whatBuilt && (
               <div className="pt-4 border-t border-[#E5DFD5]">
-                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-2">
                   What I built
                 </p>
-                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
-                  {project.whatBuilt}
-                </p>
+                {Array.isArray(project.whatBuilt) ? (
+                  <ul className="space-y-2 text-sm leading-[1.6] text-[#4F4B45]">
+                    {project.whatBuilt.map((item) => (
+                      <li key={item} className="flex items-baseline gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 bg-[#7A232E] rounded-full shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
+                    {project.whatBuilt}
+                  </p>
+                )}
               </div>
             )}
 
             {project.scopeAndLimitations && (
               <div className="pt-4 border-t border-[#E5DFD5]">
-                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-2">
                   Scope and limitations
                 </p>
-                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#4F4B45]">
-                  {project.scopeAndLimitations}
-                </p>
+                {Array.isArray(project.scopeAndLimitations) ? (
+                  <ul className="space-y-2 text-sm leading-[1.6] text-[#4F4B45]">
+                    {project.scopeAndLimitations.map((item) => (
+                      <li key={item} className="flex items-baseline gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 bg-[#7A232E] rounded-full shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm sm:text-[15px] leading-[1.7] text-[#4F4B45]">
+                    {project.scopeAndLimitations}
+                  </p>
+                )}
               </div>
             )}
 
