@@ -24,6 +24,11 @@ export interface ProjectItem {
   stackDetails?: { label: string; items: string[] }[];
   engineeringHighlights?: string[];
   scopeNote: string;
+  problem?: string;
+  approach?: string;
+  keyDecisions?: string[];
+  whatBuilt?: string;
+  scopeAndLimitations?: string;
   /**
    * Add verified live demo URL once hosted. Leave undefined while pending.
    */
@@ -188,6 +193,23 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Frontend-only prototype. Data processing and analysis execute locally in the browser.',
+      problem:
+        'Moving from a spreadsheet to a confident decision often involves disconnected tools and unclear steps. I wanted users to understand what changed in their data, why an analysis was selected, and how its calculations support a finding.',
+      approach:
+        'I designed a connected four-stage journey: Data ingestion → Cleaning & preparation → Analysis → Deliverables. Onboarding captures users’ goals, while a guided retail investigation lets visitors experience the complete workflow without supplying their own data.',
+      keyDecisions: [
+        'Used deterministic calculations for numerical results.',
+        'Required approval before applying preparation changes.',
+        'Matched available fields to analysis requirements and explained blocked methods.',
+        'Tied saved analyses to their original dataset versions.',
+        'Connected findings to their questions, methods, calculations, evidence, and limitations.',
+        'Positioned Scout as a guide that explains and requests actions through PREPSTACK.',
+        'Created responsive layouts with coordinated light and dark themes.',
+      ],
+      whatBuilt:
+        'I built the frontend using HTML, CSS, and vanilla JavaScript, with browser-local persistence. The experience includes onboarding, sample ingestion, data profiling, preparation previews, field matching, calculated analyses, expandable dashboards, searchable result tables, insight traces, evidence views, HTML reports, presentation previews, settings, and contextual Scout guidance.',
+      scopeAndLimitations:
+        'I implemented browser-local workflows, supported file imports, deterministic demo calculations, versioned saved results, interactive dashboards, and downloadable HTML reports. Processing transitions and Scout responses are simulated. Presentation previews work, but PowerPoint export does not generate a file. Spelling and date corrections demonstrate known sample cases rather than a general-purpose cleaning engine. Production authentication, server processing, collaboration, database connections, and live AI integration remain outside this frontend prototype’s scope.',
       liveDemoUrl: 'https://prepstack.ridhisha.in/',
       // githubUrl: 'https://github.com/...',
     },

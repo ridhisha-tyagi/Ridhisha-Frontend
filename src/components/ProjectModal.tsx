@@ -122,10 +122,73 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             )}
           </div>
 
-          <div className="sm:col-span-7 space-y-5">
+          <div className="sm:col-span-7 space-y-6">
             <p className="text-[15px] leading-[1.7] text-[#35312C]">
               {project.description}
             </p>
+
+            {project.problem && (
+              <div className="pt-4 border-t border-[#E5DFD5]">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                  The problem I addressed
+                </p>
+                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
+                  {project.problem}
+                </p>
+              </div>
+            )}
+
+            {project.approach && (
+              <div className="pt-4 border-t border-[#E5DFD5]">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                  My approach
+                </p>
+                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
+                  {project.approach}
+                </p>
+              </div>
+            )}
+
+            {project.keyDecisions && project.keyDecisions.length > 0 && (
+              <div className="pt-4 border-t border-[#E5DFD5]">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-2.5">
+                  Key decisions I made
+                </p>
+                <ul className="space-y-2 text-sm leading-[1.6] text-[#4F4B45]">
+                  {project.keyDecisions.map((decision) => (
+                    <li key={decision} className="flex items-baseline gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 bg-[#7A232E] rounded-full shrink-0"
+                      />
+                      <span>{decision}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {project.whatBuilt && (
+              <div className="pt-4 border-t border-[#E5DFD5]">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                  What I built
+                </p>
+                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#35312C]">
+                  {project.whatBuilt}
+                </p>
+              </div>
+            )}
+
+            {project.scopeAndLimitations && (
+              <div className="pt-4 border-t border-[#E5DFD5]">
+                <p className="text-xs font-medium text-[#7A232E] uppercase tracking-[0.03em] mb-1.5">
+                  Scope and limitations
+                </p>
+                <p className="text-sm sm:text-[15px] leading-[1.7] text-[#4F4B45]">
+                  {project.scopeAndLimitations}
+                </p>
+              </div>
+            )}
 
             <div>
               <p className="text-xs font-medium text-[#6E685F] mb-2.5">
