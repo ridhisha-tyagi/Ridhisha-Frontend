@@ -71,8 +71,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Visual preview */}
         <div
-          className={`mt-6 aspect-[16/10] w-full border border-[#E3DDD2] overflow-hidden ${
-            project.imageSrc ? 'bg-[#FAF8F4]' : 'bg-[#F2EDE3]'
+          className={`mt-6 w-full border border-[#E3DDD2] overflow-hidden flex items-center justify-center ${
+            project.imageSrc ? 'bg-[#FAF8F4]' : 'aspect-[16/10] bg-[#F2EDE3]'
           }`}
         >
           <ProjectPreview

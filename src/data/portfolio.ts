@@ -155,6 +155,8 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       category: 'Data Intelligence Platform',
       description:
         'Built a browser-based data analysis application that enables users to upload datasets, inspect data quality, prepare data and perform goal-oriented analysis.',
+      imageSrc: '/assets/aistudio/image_4cae5acb.png',
+      imageAlt: 'PrepStack data intelligence platform live app preview',
       previewVariant: 'prepstack',
       year: '2026',
       capabilities: [
@@ -439,8 +441,8 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
     supportingText:
       "I'm open to interesting projects, collaborations, freelance opportunities and short-term contracts.",
     email: 'hello@ridhisha.in',
-    githubUrl: 'https://github.com/your-username',
-    githubHandle: 'github.com/your-username',
+    githubUrl: 'https://github.com/ridhisha-tyagi',
+    githubHandle: 'github.com/ridhisha-tyagi',
     linkedinUrl: 'https://www.linkedin.com/in/ridhisha-tyagi-20ri10',
     linkedinHandle: 'linkedin.com/in/ridhisha-tyagi-20ri10',
   },

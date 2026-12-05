@@ -321,13 +321,13 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
 
   if (imageSrc && !imgError) {
     return (
-      <div className="w-full h-full bg-[#FAF8F4] flex items-center justify-center p-2">
+      <div className="w-full bg-[#FAF8F4] flex items-center justify-center p-2">
         <img
           src={imageSrc}
           alt={imageAlt || `${name} preview`}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="w-full h-full object-contain"
+          className="w-full h-auto max-h-[500px] object-contain rounded-[1px]"
         />
       </div>
     );

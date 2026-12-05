@@ -51,25 +51,14 @@ export const Resume: React.FC<ResumeProps> = ({
           </div>
 
           <div>
-            {resume.pdfUrl ? (
-              <a
-                href={resume.pdfUrl}
-                download
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#7A232E] hover:bg-[#621B24] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-150 whitespace-nowrap"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download Resume (PDF)</span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#7A232E] hover:bg-[#621B24] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-150 cursor-pointer whitespace-nowrap"
-              >
-                <Printer className="w-4 h-4" aria-hidden="true" />
-                <span>Print / Save as PDF</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#7A232E] hover:bg-[#621B24] text-[#FAF8F4] text-sm font-medium rounded-[2px] transition-colors duration-150 cursor-pointer whitespace-nowrap"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download / Print PDF</span>
+            </button>
           </div>
         </div>
 

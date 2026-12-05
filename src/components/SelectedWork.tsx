@@ -52,8 +52,10 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
                 }`}
               >
                 <div
-                  className={`w-full aspect-[4/3] border border-[#E4DDD0] overflow-hidden ${
-                    project.imageSrc ? 'bg-[#FAF8F4]' : 'bg-[#F2EDE3]'
+                  className={`w-full border border-[#E4DDD0] overflow-hidden flex items-center justify-center ${
+                    project.imageSrc
+                      ? 'bg-[#FAF8F4]'
+                      : 'aspect-[4/3] bg-[#F2EDE3]'
                   }`}
                 >
                   <ProjectPreview
