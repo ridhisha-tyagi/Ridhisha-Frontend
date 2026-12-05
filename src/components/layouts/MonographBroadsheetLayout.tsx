@@ -419,9 +419,9 @@ export const MonographBroadsheetLayout: React.FC<
                             <button
                               type="button"
                               onClick={() => onOpenProjectModal(project)}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D8D1C5] bg-[#FCFBF8] hover:border-[#191715] text-[#191715] text-xs font-medium rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-2 px-4 py-2 border border-[#D8D1C5] bg-[#FCFBF8] hover:border-[#191715] text-[#191715] text-xs font-medium rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
                             >
-                              <span>Inspect capabilities</span>
+                              <span>About project</span>
                               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           </div>

@@ -133,17 +133,14 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({
                           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </a>
 
-                        <button
-                          type="button"
-                          onClick={() => onSelectProject(project)}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#191715] hover:text-[#7A232E] border-b border-[#191715]/30 hover:border-[#7A232E] pb-0.5 transition-colors duration-150 cursor-pointer whitespace-nowrap"
-                        >
-                          <span>Project details</span>
-                          <ArrowUpRight
-                            aria-hidden="true"
-                            className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
-                        </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      className="inline-flex items-center gap-2 px-4 py-2 border border-[#D8D1C5] bg-[#FCFBF8] hover:border-[#191715] text-[#191715] text-xs font-medium rounded-[2px] transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                    >
+                      <span>About project</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
                       </>
                     ) : (
                       <>
