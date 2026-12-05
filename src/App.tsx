@@ -20,6 +20,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
+  const [selectedService, setSelectedService] = useState<string>('Frontend Development');
 
   const navigateStage = useCallback((nextStage: StageId) => {
     setActiveStage(nextStage);
@@ -51,28 +52,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Keyboard arrow navigation between stages when not typing or viewing modal
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (selectedProject) return;
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
-
-      // We can hook keyboard left/right arrow navigation if needed or let StageNavigator handle it
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject]);
-
   const isDarkStage = activeStage === 'contact';
 
   return (
@@ -88,6 +67,8 @@ export default function App() {
         activeStage={activeStage}
         onSelectStage={navigateStage}
         onOpenProjectModal={setSelectedProject}
+        selectedService={selectedService}
+        onSelectService={setSelectedService}
       />
 
       <ProjectModal

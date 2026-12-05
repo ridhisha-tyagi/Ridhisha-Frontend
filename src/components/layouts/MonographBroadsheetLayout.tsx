@@ -3,10 +3,10 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PortfolioConfig, ProjectItem } from '../../data/portfolio';
 import { PORTFOLIO_STAGES, StageId } from '../../data/stages';
 import { Contact } from '../Contact';
-import { Contribute } from '../Contribute';
 import { Footer } from '../Footer';
 import { ProjectPreview } from '../ProjectPreview';
 import { Resume } from '../Resume';
+import { Services } from '../Services';
 import { StageNavigator } from '../StageNavigator';
 
 interface MonographBroadsheetLayoutProps {
@@ -14,11 +14,20 @@ interface MonographBroadsheetLayoutProps {
   activeStage: StageId;
   onSelectStage: (stage: StageId) => void;
   onOpenProjectModal: (project: ProjectItem) => void;
+  selectedService: string;
+  onSelectService: (service: string) => void;
 }
 
 export const MonographBroadsheetLayout: React.FC<
   MonographBroadsheetLayoutProps
-> = ({ data, activeStage, onSelectStage, onOpenProjectModal }) => {
+> = ({
+  data,
+  activeStage,
+  onSelectStage,
+  onOpenProjectModal,
+  selectedService,
+  onSelectService,
+}) => {
   const isDarkStage = activeStage === 'contact';
 
   return (
@@ -212,22 +221,22 @@ export const MonographBroadsheetLayout: React.FC<
                     </ul>
                   </div>
 
-                  {/* Column 2: Capabilities Summary */}
+                  {/* Column 2: Services Summary */}
                   <div className="p-6 sm:p-8">
                     <div className="flex items-baseline justify-between border-b border-[#E5DFD5] pb-3 mb-4">
                       <h2 className="font-serif text-lg font-normal text-[#191715]">
-                        Core capabilities
+                        Services
                       </h2>
                       <button
                         type="button"
-                        onClick={() => onSelectStage('capabilities')}
+                        onClick={() => onSelectStage('services')}
                         className="text-xs font-medium text-[#7A232E] hover:underline cursor-pointer"
                       >
-                        Details
+                        View all
                       </button>
                     </div>
                     <ul className="space-y-2.5 text-sm text-[#4F4B45]">
-                      {data.capabilities.items.slice(0, 4).map((item) => (
+                      {data.services.items.map((item) => (
                         <li key={item.number} className="flex items-baseline gap-2.5">
                           <span className="font-serif italic text-xs text-[#7A232E] tabular-nums shrink-0">
                             {item.number}
@@ -425,6 +434,16 @@ export const MonographBroadsheetLayout: React.FC<
             </section>
           )}
 
+          {activeStage === 'services' && (
+            <Services
+              services={data.services}
+              onSelectService={(serviceTitle) => {
+                onSelectService(serviceTitle);
+                onSelectStage('contact');
+              }}
+            />
+          )}
+
           {activeStage === 'capabilities' && (
             <section
               aria-labelledby="broadsheet-cap-heading"
@@ -495,10 +514,6 @@ export const MonographBroadsheetLayout: React.FC<
             </section>
           )}
 
-          {activeStage === 'contribute' && (
-            <Contribute contribute={data.contribute} />
-          )}
-
           {activeStage === 'about' && (
             <section
               aria-labelledby="broadsheet-about-heading"
@@ -554,7 +569,12 @@ export const MonographBroadsheetLayout: React.FC<
             />
           )}
 
-          {activeStage === 'contact' && <Contact contact={data.contact} />}
+          {activeStage === 'contact' && (
+            <Contact
+              contact={data.contact}
+              preselectedService={selectedService}
+            />
+          )}
         </div>
 
         <StageNavigator

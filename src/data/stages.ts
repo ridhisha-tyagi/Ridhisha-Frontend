@@ -1,8 +1,8 @@
 export type StageId =
   | 'overview'
   | 'work'
+  | 'services'
   | 'capabilities'
-  | 'contribute'
   | 'about'
   | 'resume'
   | 'contact';
@@ -16,8 +16,8 @@ export interface StageMeta {
 export const PORTFOLIO_STAGES: StageMeta[] = [
   { id: 'overview', index: '01', label: 'Overview' },
   { id: 'work', index: '02', label: 'Work' },
-  { id: 'capabilities', index: '03', label: 'Capabilities' },
-  { id: 'contribute', index: '04', label: 'Contribute' },
+  { id: 'services', index: '03', label: 'Services' },
+  { id: 'capabilities', index: '04', label: 'Capabilities' },
   { id: 'about', index: '05', label: 'About' },
   { id: 'resume', index: '06', label: 'Resume' },
   { id: 'contact', index: '07', label: 'Contact' },

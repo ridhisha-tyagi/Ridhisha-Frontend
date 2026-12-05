@@ -104,18 +104,17 @@ export interface PortfolioConfig {
       highlights: string[];
     }[];
   };
-  contribute: {
+  services: {
     heading: string;
     intro: string;
     items: {
       number: string;
       title: string;
       description: string;
+      ctaText: string;
     }[];
-    engagementsHeading: string;
-    engagementsIntro: string;
-    engagementsBullets: string[];
-    availabilityNote: string;
+    collaborationHeading: string;
+    collaborationText: string;
   };
   contact: {
     heading: string;
@@ -400,46 +399,43 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       // },
     ],
   },
-  contribute: {
-    heading: 'Ways I can contribute.',
+  services: {
+    heading: 'Services & capabilities.',
     intro:
-      'I work with founders, independent teams and startups to turn product requirements into functional digital experiences.',
+      'Working closely with founders, independent teams and startups to turn product requirements into functional digital experiences.',
     items: [
       {
         number: '01',
         title: 'Frontend Development',
         description:
-          'Responsive web applications, reusable components and structured frontend implementation using modern JavaScript frameworks and AI-assisted development workflows.',
+          'Responsive websites, frontend implementation, reusable components and interface refinement.',
+        ctaText: 'Discuss a project',
       },
       {
         number: '02',
-        title: 'MVP & Prototyping',
+        title: 'MVP & Rapid Prototyping',
         description:
-          'Rapid development of interactive prototypes and functional MVPs to explore product ideas, validate workflows and demonstrate early-stage concepts.',
+          'Interactive prototypes, MVP frontends and functional product workflows.',
+        ctaText: 'Build an MVP with me',
       },
       {
         number: '03',
-        title: 'Product & Workflow Development',
+        title: 'Product Workflow Development',
         description:
-          'Translating requirements into practical user flows, information architecture, feature scopes and functional interface experiences.',
+          'Information architecture, user journeys, feature scoping and workflow documentation.',
+        ctaText: 'Discuss requirements',
       },
       {
         number: '04',
         title: 'AI Product Interfaces',
         description:
-          'Developing conversational interfaces, context-aware interactions and frontend experiences for AI-powered applications.',
+          'Conversational interfaces, context-aware interactions and session management.',
+        ctaText: 'Discuss an AI interface',
       },
     ],
-    engagementsHeading: 'Engagements',
-    engagementsIntro:
-      'Available for project-based freelance work and short-term startup contracts.',
-    engagementsBullets: [
-      'Independent product development',
-      'Frontend implementation contracts',
-      'MVP and prototype development',
-      'Feature development and product support',
-    ],
-    availabilityNote: 'Available remotely.',
+    collaborationHeading: 'Project-based work, startup contracts & flexible collaboration',
+    collaborationText:
+      'Available for project-based freelance work, short-term startup contracts, independent product builds and ongoing feature development. Remote-first with direct communication and reliable delivery.',
   },
   about: {
     heading: 'A little about how I build.',
