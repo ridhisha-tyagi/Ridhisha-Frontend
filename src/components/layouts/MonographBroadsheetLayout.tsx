@@ -30,7 +30,7 @@ export const MonographBroadsheetLayout: React.FC<
     >
       {/* Centered Broadsheet Masthead */}
       <header
-        className={`sticky top-0 z-40 backdrop-blur-sm print:hidden border-b ${
+        className={`site-nav-header sticky top-0 z-40 backdrop-blur-sm print:hidden border-b ${
           isDarkStage
             ? 'bg-[#191715]/95 border-[#FAF8F4]/14'
             : 'bg-[#FAF8F4]/95 border-[#191715]/20'

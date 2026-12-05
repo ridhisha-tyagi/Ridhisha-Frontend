@@ -38,13 +38,25 @@
   }
 
   @media print {
-    header,
+    @page {
+      size: A4;
+      margin: 15mm 15mm 15mm 15mm;
+    }
+
+    .site-nav-header,
     .print\:hidden {
       display: none !important;
     }
 
     body {
       background-color: #ffffff;
+      color: #191715;
+    }
+
+    article {
+      border: none !important;
+      padding: 0 !important;
+      background: white !important;
     }
   }
 }
