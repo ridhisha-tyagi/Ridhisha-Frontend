@@ -104,6 +104,19 @@ export interface PortfolioConfig {
       highlights: string[];
     }[];
   };
+  contribute: {
+    heading: string;
+    intro: string;
+    items: {
+      number: string;
+      title: string;
+      description: string;
+    }[];
+    engagementsHeading: string;
+    engagementsIntro: string;
+    engagementsBullets: string[];
+    availabilityNote: string;
+  };
   contact: {
     heading: string;
     supportingText: string;
@@ -386,6 +399,47 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       //   items: ['Cloudflare Pages'],
       // },
     ],
+  },
+  contribute: {
+    heading: 'Ways I can contribute.',
+    intro:
+      'I work with founders, independent teams and startups to turn product requirements into functional digital experiences.',
+    items: [
+      {
+        number: '01',
+        title: 'Frontend Development',
+        description:
+          'Responsive web applications, reusable components and structured frontend implementation using modern JavaScript frameworks and AI-assisted development workflows.',
+      },
+      {
+        number: '02',
+        title: 'MVP & Prototyping',
+        description:
+          'Rapid development of interactive prototypes and functional MVPs to explore product ideas, validate workflows and demonstrate early-stage concepts.',
+      },
+      {
+        number: '03',
+        title: 'Product & Workflow Development',
+        description:
+          'Translating requirements into practical user flows, information architecture, feature scopes and functional interface experiences.',
+      },
+      {
+        number: '04',
+        title: 'AI Product Interfaces',
+        description:
+          'Developing conversational interfaces, context-aware interactions and frontend experiences for AI-powered applications.',
+      },
+    ],
+    engagementsHeading: 'Engagements',
+    engagementsIntro:
+      'Available for project-based freelance work and short-term startup contracts.',
+    engagementsBullets: [
+      'Independent product development',
+      'Frontend implementation contracts',
+      'MVP and prototype development',
+      'Feature development and product support',
+    ],
+    availabilityNote: 'Available remotely.',
   },
   about: {
     heading: 'A little about how I build.',

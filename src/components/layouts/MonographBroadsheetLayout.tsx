@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PortfolioConfig, ProjectItem } from '../../data/portfolio';
 import { PORTFOLIO_STAGES, StageId } from '../../data/stages';
 import { Contact } from '../Contact';
+import { Contribute } from '../Contribute';
 import { Footer } from '../Footer';
 import { ProjectPreview } from '../ProjectPreview';
 import { Resume } from '../Resume';
@@ -492,6 +493,10 @@ export const MonographBroadsheetLayout: React.FC<
                 </div>
               </div>
             </section>
+          )}
+
+          {activeStage === 'contribute' && (
+            <Contribute contribute={data.contribute} />
           )}
 
           {activeStage === 'about' && (
