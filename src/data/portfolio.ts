@@ -29,6 +29,10 @@ export interface ProjectItem {
   keyDecisions?: string[];
   whatBuilt?: string | string[];
   scopeAndLimitations?: string | string[];
+  caseStudySections?: {
+    title: string;
+    paragraphs: string[];
+  }[];
   /**
    * Add verified live demo URL once hosted. Leave undefined while pending.
    */
@@ -193,23 +197,44 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Frontend-only prototype. Data processing and analysis execute locally in the browser.',
-      problem:
-        'Moving from a spreadsheet to a confident decision often involves disconnected tools and unclear steps. I wanted users to understand what changed in their data, why an analysis was selected, and how its calculations support a finding.',
-      approach:
-        'I designed a connected four-stage journey: Data ingestion → Cleaning & preparation → Analysis → Deliverables. Onboarding captures users’ goals, while a guided retail investigation lets visitors experience the complete workflow without supplying their own data.',
-      keyDecisions: [
-        'Used deterministic calculations for numerical results.',
-        'Required approval before applying preparation changes.',
-        'Matched available fields to analysis requirements and explained blocked methods.',
-        'Tied saved analyses to their original dataset versions.',
-        'Connected findings to their questions, methods, calculations, evidence, and limitations.',
-        'Positioned Scout as a guide that explains and requests actions through PREPSTACK.',
-        'Created responsive layouts with coordinated light and dark themes.',
+      caseStudySections: [
+        {
+          title: 'Problem',
+          paragraphs: [
+            'I designed PREPSTACK for business owners, managers, and analysts who need to turn data into decisions they can understand and trust.',
+            'The problem I focused on was transparency: a dashboard may show a finding, but users still need to know what changed in their data, why an analysis was chosen, and how its calculations support the conclusion.',
+            'I specifically designed PREPSTACK to make that process traceable. Because AI-generated analysis can introduce hallucinated numbers or unsupported explanations, I chose not to let AI act as the analyst. The intended product uses deterministic methods for calculations and links findings to recorded evidence.',
+          ],
+        },
+        {
+          title: 'Decisions',
+          paragraphs: [
+            'I defined the product around four connected stages: data ingestion, cleaning and preparation, analysis, and deliverables. Each stage has a purpose in building trust.',
+            'Onboarding establishes what the user wants to investigate. Preparation makes proposed changes visible and requires approval. Field matching checks whether the data supports the selected analysis bundle. Results then connect to their calculations, source versions, evidence, and limitations.',
+            'I treated cleaning as part of the evidence chain. Users should be able to understand the preparation behind a result as clearly as the calculation itself.',
+            'I also deliberately separated Scout from the analytical engine. Scout can guide, explain, and request an action through PREPSTACK; it cannot calculate results, approve changes, or create findings independently.',
+            'The interface was designed to feel simple and easy to navigate despite covering an end-to-end workflow. Clear stages, contextual guidance, and expandable detail let users progress without having to understand every technical detail upfront.',
+            'For this portfolio prototype, I simulated the broader product experience around a coherent sample investigation. Supported numerical analyses use deterministic calculations, while processing transitions, Scout responses, and PowerPoint export are explicitly simulated. Production infrastructure remained outside the scope.',
+          ],
+        },
+        {
+          title: 'Result',
+          paragraphs: [
+            'I built an interactive frontend prototype that demonstrates the journey from understanding a user’s needs to preparing data, running supported analyses, inspecting evidence, and presenting outputs.',
+            'The experience includes approval-based preparation, versioned datasets, saved calculations, interactive dashboards, insight traces, HTML reports, and presentation previews. Together, these demonstrate both the breadth of the product and the transparency connecting its stages.',
+            'Iterative reviews identified and resolved issues involving saved-run identity, dataset-version navigation, repeated onboarding, evidence readability, and mobile spacing.',
+            'Real-user feedback has not yet been documented. Next, I would test whether intended users can complete an investigation, understand a blocked analysis, and trace a finding back to its preparation and calculation without assistance.',
+          ],
+        },
+        {
+          title: 'My role vs. AI’s role',
+          paragraphs: [
+            'I owned the product concept and directed the decisions throughout the project: the workflow, onboarding purpose, analysis boundaries, transparency requirements, interaction design, visual direction, and prototype scope.',
+            'I did not delegate product decision-making to AI. I specified the intended behavior, reviewed implementations, identified mismatches, and directed corrections. AI supported code generation, styling, testing, and code reviews under those requirements.',
+            'There are two distinct boundaries in this project: AI assisted me in building the prototype, but it does not act as PREPSTACK’s analyst. Within the product experience, numerical results come from deterministic calculations, and explanations remain separate from evidence.',
+          ],
+        },
       ],
-      whatBuilt:
-        'I built the frontend using HTML, CSS, and vanilla JavaScript, with browser-local persistence. The experience includes onboarding, sample ingestion, data profiling, preparation previews, field matching, calculated analyses, expandable dashboards, searchable result tables, insight traces, evidence views, HTML reports, presentation previews, settings, and contextual Scout guidance.',
-      scopeAndLimitations:
-        'I implemented browser-local workflows, supported file imports, deterministic demo calculations, versioned saved results, interactive dashboards, and downloadable HTML reports. Processing transitions and Scout responses are simulated. Presentation previews work, but PowerPoint export does not generate a file. Spelling and date corrections demonstrate known sample cases rather than a general-purpose cleaning engine. Production authentication, server processing, collaboration, database connections, and live AI integration remain outside this frontend prototype’s scope.',
       liveDemoUrl: 'https://prepstack.ridhisha.in/',
       githubUrl: 'https://github.com/ridhisha-tyagi/PrepStack-Portfolio-Demo',
     },
@@ -242,41 +267,38 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Complete client-side development cockpit with local persistence, offline virtual store, and sample walkthrough journeys.',
-      problem: [
-        'Context Drift & Scattered Memory: Project requirements, non-goals, and architecture choices scatter across chat logs, issue trackers, and scratchpads, forcing developers to re-prompt agents from scratch.',
-        'Premature Completion Claims: AI agents frequently mark tasks as "done" based on surface-level code edits, masking broken edge cases and failing checks before release.',
-        'Loss of Verification History: When a bug is fixed, earlier failing tests and bug evidence are often discarded or overwritten, creating blind spots for regressions.',
-        'Handoff Overhead: Generating context files for agent sessions (.cursorrules, CLAUDE.md, AGENTS.md) is manual, inconsistent, and quickly becomes obsolete.',
-      ],
-      approach: [
-        '"Proof Over Claims" Architecture: Built a strict conceptual boundary between agent-reported progress (reported_done) and human owner sign-off (accepted_done).',
-        'Review-Gated Mutations: Automated suggestions—whether from meeting notes, Codex sessions, or the companion assistant (Lilly)—never silently mutate project state. They land in a centralized Review Inbox for explicit approval.',
-        'Preserved Stale Evidence: When fixes land, prior failing checks are retained as historical "stale evidence" rather than deleted, providing an audit trail of what failed and how it was resolved.',
-        'Self-Contained Interactive Frontend Experience: Engineered the entire product as a zero-friction, browser-local demo featuring three realistic preloaded projects (a Marketing Launch, a Developer CLI, and a SaaS Product) alongside fully isolated blank and imported workspaces.',
-      ],
-      keyDecisions: [
-        'Human-in-the-Loop Sign-Off: Passing automated checks do not auto-close roadmap items; owner acceptance remains a separate, deliberate action.',
-        'Honest, Non-Destructive AI Assistant (Lilly): The companion operates under strict guardrails—explaining screen context and drafting reviewable proposals without executing arbitrary shell commands or bypassing user review.',
-        'Start-Here Onboarding: Built a front-door Welcome landing page explaining the core loop and offering 5-step guided walkthroughs so first-time visitors can experience realistic problem-solving scenarios immediately.',
-        'In-Browser Virtual API & Persistence: Built a mock network interceptor (portfolioFetch) and deterministic storage engine (portfolioStore) backed by localStorage with memory fallback; all CRUD operations, imports, exports, and resets run completely offline.',
-        'Strict Workspace Isolation: Created clear isolation rules so custom or imported user workspaces never inherit sample walkthrough badges, sample members, or walkthrough overlays.',
-        'Asynchronous UI & Dynamic Lazy Splitting: Code-split all heavy views with React.lazy and a custom MutationObserver scroll waiter ensuring deep links land on target elements even while lazy components mount.',
-        'Design System & Accessibility: Implemented a responsive layout supporting 4 accessible themes (Sakura Light, Sakura Dark, Sapphire, Crimson), mobile drawer navigation, keyboard dialog dismissal, and zero horizontal page overflow.',
-      ],
-      whatBuilt: [
-        'Welcome Page & Workspaces Directory: Front door explaining the value proposition, guided paths, and a multi-project workspace manager supporting workspace creation, JSON import/export, and duplication.',
-        'Living Spec & ADR Ledger: Version-controlled product briefs (in-scope, out-of-scope, constraints) and Architecture Decision Records with status tracking.',
-        'Roadmap & Kanban Board: Milestone and stage planning, task detail drawers, acceptance criteria tracking, and a QuickLog modal for rapid task/stage logging.',
-        'Development Monitor & Session Capture: Developer activity logs tracking session objectives, discoveries, blockers, and git commit verification evidence.',
-        'Review Inbox: Staging queue for reviewing, diffing, approving, or rejecting proposed changes from AI tools or meeting notes.',
-        'Context Artifact Generator: Deterministic exporter generating ready-to-use .cursorrules, CLAUDE.md, AGENTS.md, and markdown status summaries.',
-        'Lilly Companion Assistant: Context-aware desktop and mobile assistant that answers workspace questions and proposes structured updates.',
-        'Automated Test Suite: Comprehensive test harness covering data isolation, session search indexing, sample walkthrough completion journeys, and storage resets.',
-      ],
-      scopeAndLimitations: [
-        'Fully Implemented: Complete UI/UX cockpit, client-side store and local persistence, CRUD operations across tasks/stages/ADRs/notes, import/export, search palette, theme switcher, responsive layout, and walkthrough tracking.',
-        'Simulated for the Demo: Git commit webhooks, live CI/CD runner pipelines, real outbound email invitations, and live LLM API calls (a deterministic local reasoning engine drafts updates offline without requiring third-party API keys).',
-        'Planned Next Steps: Real cloud database backend (PostgreSQL / Supabase integration), direct GitHub App integration for live commit and PR webhook ingestion, and a local CLI background daemon to automatically capture terminal commands and test output into MyLog sessions.',
+      caseStudySections: [
+        {
+          title: 'Problem',
+          paragraphs: [
+            'I started MyLog after struggling to monitor my own development progress and keep project context in one place. Working with AI coding tools meant moving through prompts, changes, and follow-up tasks without a clear record of what had happened or where to continue.',
+            'MyLog is a development memory and project management workspace for solo builders using AI coding tools. It connects the product plan, development activity, decisions, and outstanding work so builders can understand their project without maintaining scattered records themselves.',
+          ],
+        },
+        {
+          title: 'Decisions',
+          paragraphs: [
+            'I prioritized the AI-assisted progress update workflow. Manually recording every prompt and its outcome is difficult to sustain, so I wanted coding tools to report activity to MyLog and help keep project memory current.',
+            'That introduced an important distinction: an AI reporting completion does not prove the work is correct. The prototype separates completion claims, commits, and test evidence, allowing the builder to review disagreements before accepting an update.',
+            'I also simplified the workspace around a central plan. My aim was to make related information easy to find together, rather than requiring users to reconstruct the project across separate screens.',
+            'For the portfolio prototype, I used three fictional projects to demonstrate different workflows. Integrations and AI interactions are simulated, with changes saved locally in the browser. This makes the experience explorable while leaving real backend and integration behavior for further development.',
+          ],
+        },
+        {
+          title: 'Result',
+          paragraphs: [
+            'The result is an interactive React prototype with three sample projects covering planning, task management, decisions, development activity, evidence review, and session handoffs.',
+            'The prototype demonstrates the intended loop: plan → develop → observe → review → update project memory → resume with context.',
+            'I haven’t collected user feedback yet, so its usability and value remain unvalidated. Next, I would test whether solo builders can complete that loop without guidance—particularly whether they understand conflicting evidence and can prepare useful context for their next coding session.',
+          ],
+        },
+        {
+          title: 'My role vs. AI’s role',
+          paragraphs: [
+            'I owned the product vision, feature priorities, workspace structure, and final design decisions. I directed the implementation and shaped the experience around the development problems I had encountered myself.',
+            'AI supported implementation and offered suggestions, including color palettes and blocker-related ideas. I selected what fit my vision and retained responsibility for the final choices. The project reflects my product direction, developed with AI assistance.',
+          ],
+        },
       ],
       liveDemoUrl: 'https://mylog.ridhisha.in/',
       githubUrl: 'https://github.com/ridhisha-tyagi/MyLog-portfolio',

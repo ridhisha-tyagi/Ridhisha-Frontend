@@ -421,7 +421,7 @@ export const MonographBroadsheetLayout: React.FC<
                               onClick={() => onOpenProjectModal(project)}
                               className="inline-flex items-center gap-2 px-4 py-2 border border-[#D8D1C5] bg-[#FCFBF8] hover:border-[#191715] text-[#191715] text-xs font-medium rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
                             >
-                              <span>About project</span>
+                              <span>Case study</span>
                               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
 
