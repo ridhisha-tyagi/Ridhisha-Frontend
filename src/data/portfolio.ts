@@ -331,28 +331,36 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       ],
       scopeNote:
         'Frontend prototype with authored portfolio scenarios. Fine-tuning (LoRA) and live model inference are planned.',
-      problem:
-        'Traditional AI portfolio projects often rely on generic cloud-backed wrapper chats that hide local compute constraints, latency trade-offs, and failure modes (such as hallucinations and lack of grounding in small 0.6B models). It is difficult to communicate why an SLM is chosen, how domain adaptation (LoRA) is planned, and how the UX handles missing context without an interactive, inspectable demonstration.',
-      approach: [
-        'Self-Documenting Chat: Built an interactive walkthrough where the assistant explains its own architecture and methodology when prompted.',
-        'Zero-Dependency Lightweight Core: Crafted a 100% vanilla HTML, CSS, and browser JavaScript single-page application requiring no runtime build tools or external backend services.',
-        'Dual-Mode Ergonomics: Designed a warm, polished interface supporting both Light mode and Charcoal-Sage Dark mode with persistent theme and session management.',
-      ],
-      keyDecisions: [
-        'Simulated Intelligence with Transparent Scoping: Instead of pretending to be a heavy cloud LLM, Aide explicitly labels its responses as authored portfolio scenarios while providing interactive multi-turn clarification and inspection.',
-        'Per-Turn Inspectability: Added an inspector modal on every assistant message allowing reviewers to toggle between the grounded target response and untuned 0.6B baseline risks.',
-        'Static Cloudflare-Ready Architecture: Structured the repo to compile cleanly into a zero-runtime dist/ bundle for instantaneous hosting on Cloudflare Pages or Cloudflare Workers.',
-      ],
-      whatBuilt: [
-        'A fully responsive two-pane workbench with sidebar conversation threads (sessionStorage-backed) and suggested starter prompts.',
-        'A multi-turn clarification engine that updates local context dynamically when users answer prompts like room or owner preferences.',
-        'A settings and preference dialog (⚙) for appearance, detail level, live grounding context editing, and turn anatomy inspection.',
-        'Zero-dependency Node static server (server.mjs), build script (build.mjs), and wrangler.jsonc configuration for deployment.',
-      ],
-      scopeAndLimitations: [
-        'Implemented: The entire frontend experience, interactive chat tree, clarification loops, thread management, light/dark themes, settings modal, and inspectable turn anatomy.',
-        'Simulated: The model\'s responses are currently authored portfolio scenarios demonstrating the intended Qwen3-0.6B behavior.',
-        'Planned: Actual fine-tuning (LoRA supervised fine-tuning) on Colab (Tesla T4) and live inference integration once model weights are finalized.',
+      caseStudySections: [
+        {
+          title: 'Problem',
+          paragraphs: [
+            'I wanted to make my idea for an assistant powered by a small language model tangible. The long-term vision is an assistant that connects to different digital tools and helps users complete everyday tasks through conversation—for example, setting an alarm, finding available calendar slots, or checking when an event is happening.',
+            'This project is an early frontend demo of that idea. It presents the interaction experience; tool connections and live model responses are future work.',
+          ],
+        },
+        {
+          title: 'Decisions',
+          paragraphs: [
+            'I chose a familiar chat layout so users could understand how to interact with the product without learning a new interface. My focus was on presenting the concept clearly, rather than inventing a new chat design.',
+            'The demo includes writing, grounding, and clarification examples to illustrate how the assistant should respond: follow the request, use supplied information, and ask when something is missing. Suggested prompts make the experience easy to explore.',
+            'I kept the scope small, leaving out live inference, tool integrations, accounts, and model training. Using authored responses allowed me to demonstrate the intended behavior, with the tradeoff that the prototype does not yet prove the assistant can perform those tasks.',
+          ],
+        },
+        {
+          title: 'Result',
+          paragraphs: [
+            'The result is a responsive, interactive prototype that communicates the product direction. Users can explore sample conversations, try follow-ups, change response detail, and download a transcript.',
+            'Real user feedback has not yet been documented. My next step is to test whether people understand the concept, then build one complete tool-connected workflow—such as checking calendar availability—before expanding to other assistant tasks.',
+          ],
+        },
+        {
+          title: 'My role vs. AI’s role',
+          paragraphs: [
+            'I defined the product idea, chose the visual direction, and decided how the experience should look. I deliberately used familiar chat conventions to keep the concept approachable.',
+            'AI assisted with the project’s development and technical exploration. My contribution centered on product direction and design judgment. The exact implementation, review, and fixes should be attributed based on the development history; this prototype does not represent a trained or integrated SLM.',
+          ],
+        },
       ],
       liveDemoUrl: 'https://aide.ridhisha.in/',
       githubUrl: 'https://github.com/ridhisha-tyagi/assistant-slm-portfolio',
